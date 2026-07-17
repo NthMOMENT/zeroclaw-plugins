@@ -1,0 +1,66 @@
+{
+  "slot": 102,
+  "meta": {
+    "err": null,
+    "fee": 5000,
+    "preBalances": [
+      1000000,
+      0
+    ],
+    "postBalances": [
+      995000,
+      0
+    ],
+    "preTokenBalances": [
+      {
+        "accountIndex": 1,
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "owner": "ExampleWa11etAddress1111111111111111111111",
+        "uiTokenAmount": {
+          "amount": "500000000",
+          "decimals": 6,
+          "uiAmount": null
+        }
+      }
+    ],
+    "postTokenBalances": [
+      {
+        "accountIndex": 1,
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "owner": "ExampleWa11etAddress1111111111111111111111",
+        "uiTokenAmount": {
+          "amount": "400000000",
+          "decimals": 6,
+          "uiAmount": null
+        }
+      }
+    ]
+  },
+  "transaction": {
+    "message": {
+      "accountKeys": [
+        "FeePayerAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "ExampleWa11etAddress1111111111111111111111"
+      ],
+      "instructions": [
+        {
+          "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "program": "spl-token",
+          "parsed": {
+            "type": "transferChecked",
+            "info": {
+              "source": "WalletUsdcAtaAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "destination": "RecipientUsdcAtaAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "authority": "ExampleWa11etAddress1111111111111111111111",
+              "tokenAmount": {
+                "amount": "100000000",
+                "decimals": 6,
+                "uiAmount": 100.0
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "context": {
+    "slot": 123456
+  },
+  "value": [
+    {
+      "address": "HolderAccount1111111111111111111111111111",
+      "amount": "1000",
+      "decimals": 6,
+      "uiAmount": 0.001
+    },
+    {
+      "address": "HolderAccount2222222222222222222222222222",
+      "amount": "900",
+      "decimals": 6,
+      "uiAmount": 0.0009
+    },
+    {
+      "address": "HolderAccount3333333333333333333333333333",
+      "amount": "800",
+      "decimals": 6,
+      "uiAmount": 0.0008
+    }
+  ]
+}

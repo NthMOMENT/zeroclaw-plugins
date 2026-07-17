@@ -1,0 +1,47 @@
+{
+  "slot": 100,
+  "meta": {
+    "err": null,
+    "fee": 5000,
+    "preBalances": [
+      3000000000,
+      0
+    ],
+    "postBalances": [
+      2499995000,
+      2500000000
+    ],
+    "preTokenBalances": [],
+    "postTokenBalances": []
+  },
+  "transaction": {
+    "message": {
+      "accountKeys": [
+        {
+          "pubkey": "SenderAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "ExampleWa11etAddress1111111111111111111111",
+          "signer": false,
+          "writable": true
+        }
+      ],
+      "instructions": [
+        {
+          "programId": "11111111111111111111111111111111111111111",
+          "program": "system",
+          "parsed": {
+            "type": "transfer",
+            "info": {
+              "source": "SenderAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "destination": "ExampleWa11etAddress1111111111111111111111",
+              "lamports": 2500000000
+            }
+          }
+        }
+      ]
+    }
+  }
+}

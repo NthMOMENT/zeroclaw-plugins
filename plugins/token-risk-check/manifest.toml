@@ -1,0 +1,11 @@
+name = "token-risk-check"
+version = "0.1.0"
+description = "T0 read-only Solana SPL/Token-2022 mint risk check: authorities, holder concentration, Token-2022 extensions, Raydium AMM v4 liquidity presence"
+author = "NTH MOMENT"
+wasm_path = "token_risk_check.wasm"
+capabilities = ["tool"]
+# http_client: outbound JSON-RPC calls to the operator-configured Solana RPC
+# endpoint only (TLS performed host-side).
+# config_read: read this plugin's own jailed config section (rpc_url). The
+# plugin never sees the global config or any other plugin's section.
+permissions = ["http_client", "config_read"]

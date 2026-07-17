@@ -1,0 +1,11 @@
+name = "wallet-narrate"
+version = "0.1.0"
+description = "T0 read-only Solana wallet activity narration: recent transactions in plain English, derived from on-chain balance changes"
+author = "NTH MOMENT"
+wasm_path = "wallet_narrate.wasm"
+capabilities = ["tool"]
+# http_client: outbound JSON-RPC calls to the operator-configured Solana RPC
+# endpoint only (TLS performed host-side).
+# config_read: read this plugin's own jailed config section (rpc_url, limit).
+# The plugin never sees the global config or any other plugin's section.
+permissions = ["http_client", "config_read"]

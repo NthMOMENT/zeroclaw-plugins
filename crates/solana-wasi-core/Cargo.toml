@@ -1,0 +1,41 @@
+# Shared internal library (own [workspace], not a wasm component itself): the
+# pure-Rust Solana substrate every plugin in plugins/token-risk-check and
+# plugins/wallet-narrate imports. solana-sdk / solana-client do not compile
+# cleanly for wasm32-wasip2 inside a WIT component, so this crate solves that
+# once — hand-rolled JSON-RPC over `waki`, `bs58`, `base64`, and `borsh` — and
+# every plugin path-depends on it instead of re-solving the same problem.
+[package]
+name = "solana-wasi-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Pure-Rust Solana JSON-RPC, account decoding, and tool-output substrate for ZeroClaw WASM plugins."
+publish = false
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+bs58 = "0.5"
+base64 = "0.22"
+borsh = { version = "1", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+# wasi:http transport — only compiled for the wasm component build, never on
+# the host, so `cargo test` here never tries to link it. Cargo resolves this
+# against the actual compilation target of whichever plugin depends on this
+# crate, not against this crate's own default target.
+[target.'cfg(target_family = "wasm")'.dependencies]
+waki = { version = "0.5.1", features = ["json"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+codegen-units = 1
+
+# Standalone crate: not part of any host workspace, matching every plugin
+# directory's own `[workspace]` marker.
+[workspace]
